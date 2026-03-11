@@ -1,0 +1,67 @@
+{
+  "name": "iris-theme",
+  "displayName": "Iris Theme",
+  "description": "Light VS Code themes and matching Ghostty themes derived from the Iris Beamer palette.",
+  "version": "0.1.0",
+  "publisher": "jacksonpetty",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "light",
+    "iris",
+    "ghostty"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Iris Cardinal",
+        "uiTheme": "vs",
+        "path": "./themes/iris-red-color-theme.json"
+      },
+      {
+        "label": "Iris Persimmon",
+        "uiTheme": "vs",
+        "path": "./themes/iris-orange-color-theme.json"
+      },
+      {
+        "label": "Iris Saffron",
+        "uiTheme": "vs",
+        "path": "./themes/iris-yellow-color-theme.json"
+      },
+      {
+        "label": "Iris Fern",
+        "uiTheme": "vs",
+        "path": "./themes/iris-green-color-theme.json"
+      },
+      {
+        "label": "Iris Turquoise",
+        "uiTheme": "vs",
+        "path": "./themes/iris-cyan-color-theme.json"
+      },
+      {
+        "label": "Iris Ocean",
+        "uiTheme": "vs",
+        "path": "./themes/iris-blue-color-theme.json"
+      },
+      {
+        "label": "Iris Lavender",
+        "uiTheme": "vs",
+        "path": "./themes/iris-purple-color-theme.json"
+      },
+      {
+        "label": "Iris Rose",
+        "uiTheme": "vs",
+        "path": "./themes/iris-magenta-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "generate": "node tools/generate-themes.js"
+  }
+}

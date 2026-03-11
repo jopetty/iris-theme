@@ -38,6 +38,7 @@ const accents = {
   red: {
     slug: "cardinal",
     label: "Cardinal",
+    darkCanvas: "#1A1416",
     base: "#C84049",
     50: "#F7EEEE",
     100: "#EEDDDE",
@@ -54,6 +55,7 @@ const accents = {
   orange: {
     slug: "persimmon",
     label: "Persimmon",
+    darkCanvas: "#1B1512",
     base: "#D65F3D",
     50: "#F7EFED",
     100: "#F0E0DB",
@@ -70,6 +72,7 @@ const accents = {
   yellow: {
     slug: "saffron",
     label: "Saffron",
+    darkCanvas: "#1C1712",
     base: "#E5974D",
     50: "#F9F2EC",
     100: "#F3E5D8",
@@ -86,6 +89,7 @@ const accents = {
   green: {
     slug: "fern",
     label: "Fern",
+    darkCanvas: "#131915",
     base: "#589358",
     50: "#F0F4F0",
     100: "#E2E9E2",
@@ -102,6 +106,7 @@ const accents = {
   cyan: {
     slug: "turquoise",
     label: "Turquoise",
+    darkCanvas: "#101918",
     base: "#4ECDC4",
     50: "#EEF7F6",
     100: "#DCEFEE",
@@ -118,6 +123,7 @@ const accents = {
   blue: {
     slug: "ocean",
     label: "Ocean",
+    darkCanvas: "#10181D",
     base: "#2684BA",
     50: "#EDF4F7",
     100: "#DCE8EF",
@@ -134,6 +140,7 @@ const accents = {
   purple: {
     slug: "lavender",
     label: "Lavender",
+    darkCanvas: "#17141A",
     base: "#9966A2",
     50: "#F4F0F4",
     100: "#E8E2E9",
@@ -150,6 +157,7 @@ const accents = {
   magenta: {
     slug: "rose",
     label: "Rose",
+    darkCanvas: "#191317",
     base: "#C75B7A",
     50: "#F6EEF1",
     100: "#EEDDE2",
@@ -399,7 +407,260 @@ function buildWorkbenchTheme(accentName, accent) {
   };
 }
 
-function buildGhosttyTheme(accentName, accent) {
+function buildDarkWorkbenchTheme(accentName, accent) {
+  const chromeBackground = accent.darkCanvas;
+  const chromeElevated = palette.base950;
+  const chromeActive = accent[900];
+  const foreground = palette.base100;
+  const muted = palette.base400;
+
+  return {
+    name: `Iris ${accent.label} Dark`,
+    type: "dark",
+    semanticHighlighting: true,
+    colors: {
+      "focusBorder": accent[400],
+      "foreground": foreground,
+      "errorForeground": accents.red[400],
+      "descriptionForeground": palette.base400,
+      "icon.foreground": palette.base300,
+      "selection.background": accent[900],
+      "textLink.foreground": accent[300],
+      "textLink.activeForeground": accent[200],
+      "textPreformat.foreground": accent[300],
+      "textBlockQuote.background": chromeElevated,
+      "textBlockQuote.border": accent[700],
+      "textCodeBlock.background": chromeBackground,
+      "textSeparator.foreground": palette.base800,
+      "button.background": accent[600],
+      "button.foreground": palette.paper,
+      "button.hoverBackground": accent[500],
+      "button.secondaryBackground": chromeBackground,
+      "button.secondaryForeground": foreground,
+      "button.secondaryHoverBackground": chromeActive,
+      "dropdown.background": chromeBackground,
+      "dropdown.border": palette.base850,
+      "dropdown.foreground": foreground,
+      "input.background": chromeBackground,
+      "input.border": palette.base850,
+      "input.foreground": foreground,
+      "input.placeholderForeground": muted,
+      "inputOption.activeBorder": accent[400],
+      "inputValidation.errorBorder": accents.red[500],
+      "inputValidation.infoBorder": accents.blue[400],
+      "inputValidation.warningBorder": accents.yellow[500],
+      "editor.background": chromeBackground,
+      "editor.foreground": foreground,
+      "editorLineNumber.foreground": palette.base600,
+      "editorLineNumber.activeForeground": accent[300],
+      "editorCursor.foreground": accent[300],
+      "editor.selectionBackground": accent[900],
+      "editor.inactiveSelectionBackground": palette.base900,
+      "editor.selectionHighlightBackground": palette.base900,
+      "editor.wordHighlightBackground": palette.base900,
+      "editor.wordHighlightStrongBackground": accent[800],
+      "editor.findMatchBackground": accent[800],
+      "editor.findMatchHighlightBackground": palette.base900,
+      "editor.findRangeHighlightBackground": palette.base900,
+      "editor.hoverHighlightBackground": palette.base900,
+      "editor.lineHighlightBackground": chromeElevated,
+      "editorLineNumber.dimmedForeground": palette.base700,
+      "editorIndentGuide.background1": palette.base850,
+      "editorIndentGuide.activeBackground1": accent[800],
+      "editorWhitespace.foreground": palette.base850,
+      "editorBracketMatch.background": palette.base900,
+      "editorBracketMatch.border": accent[500],
+      "editorOverviewRuler.border": palette.base850,
+      "editorGutter.modifiedBackground": accents.blue[500],
+      "editorGutter.addedBackground": accents.green[500],
+      "editorGutter.deletedBackground": accents.red[500],
+      "editorError.foreground": accents.red[400],
+      "editorWarning.foreground": accents.yellow[400],
+      "editorInfo.foreground": accents.blue[400],
+      "editorHint.foreground": accents.cyan[400],
+      "editorWidget.background": chromeElevated,
+      "editorWidget.border": palette.base850,
+      "peekView.border": accent[500],
+      "peekViewEditor.background": chromeBackground,
+      "peekViewResult.background": chromeElevated,
+      "peekViewResult.selectionBackground": accent[900],
+      "peekViewTitle.background": chromeElevated,
+      "peekViewTitleLabel.foreground": accent[300],
+      "peekViewTitleDescription.foreground": muted,
+      "activityBar.background": palette.black,
+      "activityBar.foreground": foreground,
+      "activityBar.inactiveForeground": muted,
+      "activityBarBadge.background": accent[500],
+      "activityBarBadge.foreground": palette.paper,
+      "editorPane.background": chromeBackground,
+      "sideBar.background": chromeBackground,
+      "sideBar.foreground": foreground,
+      "sideBar.border": palette.base850,
+      "sideBarSectionHeader.background": chromeBackground,
+      "sideBarSectionHeader.foreground": foreground,
+      "list.activeSelectionBackground": accent[900],
+      "list.activeSelectionForeground": foreground,
+      "list.hoverBackground": palette.base900,
+      "list.focusBackground": accent[900],
+      "list.highlightForeground": accent[300],
+      "list.inactiveSelectionBackground": palette.base900,
+      "tree.indentGuidesStroke": palette.base850,
+      "titleBar.activeBackground": chromeBackground,
+      "titleBar.activeForeground": foreground,
+      "titleBar.border": palette.base850,
+      "window.activeBorder": accent[800],
+      "window.inactiveBorder": palette.base850,
+      "statusBar.background": palette.black,
+      "statusBar.foreground": foreground,
+      "statusBar.debuggingBackground": accent[700],
+      "statusBar.debuggingForeground": palette.paper,
+      "statusBar.noFolderBackground": palette.base950,
+      "panel.background": chromeBackground,
+      "panel.border": palette.base850,
+      "panelTitle.activeForeground": accent[300],
+      "panelTitle.inactiveForeground": muted,
+      "panelTitle.activeBorder": accent[500],
+      "editorGroupHeader.tabsBackground": chromeBackground,
+      "editorGroupHeader.tabsBorder": palette.base850,
+      "tab.activeBackground": chromeBackground,
+      "tab.activeForeground": foreground,
+      "tab.inactiveBackground": chromeBackground,
+      "tab.inactiveForeground": muted,
+      "tab.hoverBackground": chromeElevated,
+      "tab.border": palette.base850,
+      "editorGroup.emptyBackground": chromeBackground,
+      "editorGroupHeader.noTabsBackground": chromeBackground,
+      "breadcrumb.background": chromeBackground,
+      "minimap.background": chromeBackground,
+      "terminal.background": chromeBackground,
+      "terminal.foreground": foreground,
+      "terminalCursor.foreground": accent[300],
+      "terminal.ansiBlack": palette.black,
+      "terminal.ansiRed": accents.red[500],
+      "terminal.ansiGreen": accents.green[500],
+      "terminal.ansiYellow": accents.yellow[500],
+      "terminal.ansiBlue": accents.blue[500],
+      "terminal.ansiMagenta": accents.purple[500],
+      "terminal.ansiCyan": accents.cyan[500],
+      "terminal.ansiWhite": palette.base300,
+      "terminal.ansiBrightBlack": palette.base600,
+      "terminal.ansiBrightRed": accents.red[400],
+      "terminal.ansiBrightGreen": accents.green[400],
+      "terminal.ansiBrightYellow": accents.yellow[400],
+      "terminal.ansiBrightBlue": accents.blue[400],
+      "terminal.ansiBrightMagenta": accents.magenta[400],
+      "terminal.ansiBrightCyan": accents.cyan[400],
+      "terminal.ansiBrightWhite": palette.base100,
+      "gitDecoration.addedResourceForeground": accents.green[400],
+      "gitDecoration.modifiedResourceForeground": accents.blue[400],
+      "gitDecoration.deletedResourceForeground": accents.red[400],
+      "gitDecoration.untrackedResourceForeground": accents.green[500],
+      "notebook.editorBackground": chromeBackground,
+      "notebook.cellEditorBackground": chromeBackground,
+      "notebook.cellBorderColor": palette.base850,
+      "notebook.focusedCellBorder": accent[500],
+      "notebook.focusedEditorBorder": accent[400],
+      "notebook.inactiveFocusedCellBorder": palette.base800,
+      "notebook.inactiveSelectedCellBorder": palette.base800,
+      "notebook.selectedCellBackground": palette.base900,
+      "notebookStatusSuccessIcon.foreground": accents.green[400],
+      "notebookStatusErrorIcon.foreground": accents.red[400],
+    },
+    tokenColors: [
+      {
+        scope: ["comment", "punctuation.definition.comment"],
+        settings: { foreground: palette.base500, fontStyle: "italic" },
+      },
+      {
+        scope: ["string", "meta.embedded.assembly"],
+        settings: { foreground: accents.green[400] },
+      },
+      {
+        scope: ["constant.numeric", "constant.language", "support.constant"],
+        settings: { foreground: accents.yellow[400] },
+      },
+      {
+        scope: ["entity.name.function", "support.function", "variable.function"],
+        settings: { foreground: accents.blue[300] },
+      },
+      {
+        scope: ["keyword", "storage", "storage.type"],
+        settings: { foreground: accent[300] },
+      },
+      {
+        scope: ["entity.name.type", "entity.name.class", "support.type"],
+        settings: { foreground: accents.purple[300] },
+      },
+      {
+        scope: ["variable", "meta.definition.variable.name"],
+        settings: { foreground: foreground },
+      },
+      {
+        scope: ["variable.parameter"],
+        settings: { foreground: accents.orange[300] },
+      },
+      {
+        scope: ["invalid", "invalid.illegal"],
+        settings: { foreground: palette.paper, background: accents.red[600] },
+      },
+      {
+        scope: ["markup.bold"],
+        settings: { fontStyle: "bold", foreground: foreground },
+      },
+      {
+        scope: ["markup.italic"],
+        settings: { fontStyle: "italic", foreground: palette.base300 },
+      },
+    ],
+    semanticTokenColors: {
+      "namespace": accents.purple[300],
+      "property": foreground,
+      "variable.readonly": accents.magenta[300],
+      "parameter": accents.orange[300],
+      "function": accents.blue[300],
+      "method": accents.blue[300],
+      "class": accents.purple[300],
+      "interface": accents.cyan[300],
+      "enum": accents.magenta[300],
+      "enumMember": accents.red[300],
+      "typeParameter": accents.yellow[300],
+      "keyword": accent[300],
+      "string": accents.green[400],
+      "number": accents.yellow[400],
+      "regexp": accents.red[300],
+      "operator": palette.base300,
+    },
+  };
+}
+
+function buildGhosttyTheme(accentName, accent, mode = "light") {
+  if (mode === "dark") {
+    return `palette = 0=${palette.black}
+palette = 1=${accents.red[500]}
+palette = 2=${accents.green[500]}
+palette = 3=${accents.yellow[500]}
+palette = 4=${accents.blue[500]}
+palette = 5=${accents.purple[500]}
+palette = 6=${accents.cyan[500]}
+palette = 7=${palette.base300}
+palette = 8=${palette.base600}
+palette = 9=${accents.red[400]}
+palette = 10=${accents.green[400]}
+palette = 11=${accents.yellow[400]}
+palette = 12=${accents.blue[400]}
+palette = 13=${accents.magenta[400]}
+palette = 14=${accents.cyan[400]}
+palette = 15=${palette.base100}
+background = ${accent.darkCanvas}
+foreground = ${palette.base100}
+cursor-color = ${accent[300]}
+cursor-text = ${accent.darkCanvas}
+selection-background = ${accent[900]}
+selection-foreground = ${palette.base100}
+split-divider-color = ${palette.base850}
+`.trimStart();
+  }
+
   return `palette = 0=${palette.base950}
 palette = 1=${accents.red[600]}
 palette = 2=${accents.green[600]}
@@ -430,7 +691,7 @@ function buildManifest() {
   return {
     name: "iris-theme",
     displayName: "Iris Theme",
-    description: "Light VS Code themes and matching Ghostty themes derived from the Iris Beamer palette.",
+    description: "Light and dark VS Code themes with matching Ghostty themes derived from the Iris Beamer palette.",
     version: "0.1.0",
     publisher: "jacksonpetty",
     license: "MIT",
@@ -438,13 +699,20 @@ function buildManifest() {
       vscode: "^1.88.0",
     },
     categories: ["Themes"],
-    keywords: ["theme", "light", "iris", "ghostty"],
+    keywords: ["theme", "light", "dark", "iris", "ghostty"],
     contributes: {
-      themes: Object.entries(accents).map(([accentName, accent]) => ({
-        label: `Iris ${accent.label}`,
-        uiTheme: "vs",
-        path: `./themes/iris-${accentName}-color-theme.json`,
-      })),
+      themes: Object.entries(accents).flatMap(([accentName, accent]) => [
+        {
+          label: `Iris ${accent.label}`,
+          uiTheme: "vs",
+          path: `./themes/iris-${accentName}-color-theme.json`,
+        },
+        {
+          label: `Iris ${accent.label} Dark`,
+          uiTheme: "vs-dark",
+          path: `./themes/iris-${accentName}-dark-color-theme.json`,
+        },
+      ]),
     },
     scripts: {
       generate: "node tools/generate-themes.js",
@@ -454,7 +722,10 @@ function buildManifest() {
 
 function buildReadme() {
   const variants = Object.entries(accents)
-    .map(([name, accent]) => `- \`Iris ${accent.label}\` (\`${name}\`)`)
+    .map(
+      ([name, accent]) =>
+        `- \`Iris ${accent.label}\` / \`Iris ${accent.label} Dark\` (\`${name}\`)`,
+    )
     .join("\n");
 
   return `# Iris Theme
@@ -462,7 +733,8 @@ function buildReadme() {
 Derived from the palette in \`~/Development/iris-beamer\`, this repo packages Iris as:
 
 - an installable VS Code theme extension with eight light variants
-- matching Ghostty theme files
+- eight matching dark variants
+- matching Ghostty theme files for both light and dark mode
 
 ## Variants
 
@@ -497,13 +769,19 @@ Copy any file from \`ghostty/\` into your Ghostty themes directory and point you
 
 \`\`\`sh
 mkdir -p ~/.config/ghostty/themes
-cp ghostty/iris-persimmon.conf ~/.config/ghostty/themes/
+cp ghostty/* ~/.config/ghostty/themes/
 \`\`\`
 
 Then in \`~/.config/ghostty/config\`:
 
 \`\`\`txt
 theme = iris-persimmon
+\`\`\`
+
+Or for the dark variant:
+
+\`\`\`txt
+theme = iris-persimmon-dark
 \`\`\`
 
 ## Regenerating
@@ -525,9 +803,17 @@ function main() {
       path.join(themesDir, `iris-${accentName}-color-theme.json`),
       buildWorkbenchTheme(accentName, accent),
     );
+    writeJson(
+      path.join(themesDir, `iris-${accentName}-dark-color-theme.json`),
+      buildDarkWorkbenchTheme(accentName, accent),
+    );
     fs.writeFileSync(
       path.join(ghosttyDir, `iris-${accent.slug}`),
-      `${buildGhosttyTheme(accentName, accent)}\n`,
+      `${buildGhosttyTheme(accentName, accent, "light")}\n`,
+    );
+    fs.writeFileSync(
+      path.join(ghosttyDir, `iris-${accent.slug}-dark`),
+      `${buildGhosttyTheme(accentName, accent, "dark")}\n`,
     );
   }
 

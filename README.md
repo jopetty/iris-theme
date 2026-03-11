@@ -3,18 +3,19 @@
 Derived from the palette in `~/Development/iris-beamer`, this repo packages Iris as:
 
 - an installable VS Code theme extension with eight light variants
-- matching Ghostty theme files
+- eight matching dark variants
+- matching Ghostty theme files for both light and dark mode
 
 ## Variants
 
-- `Iris Cardinal` (`red`)
-- `Iris Persimmon` (`orange`)
-- `Iris Saffron` (`yellow`)
-- `Iris Fern` (`green`)
-- `Iris Turquoise` (`cyan`)
-- `Iris Ocean` (`blue`)
-- `Iris Lavender` (`purple`)
-- `Iris Rose` (`magenta`)
+- `Iris Cardinal` / `Iris Cardinal Dark` (`red`)
+- `Iris Persimmon` / `Iris Persimmon Dark` (`orange`)
+- `Iris Saffron` / `Iris Saffron Dark` (`yellow`)
+- `Iris Fern` / `Iris Fern Dark` (`green`)
+- `Iris Turquoise` / `Iris Turquoise Dark` (`cyan`)
+- `Iris Ocean` / `Iris Ocean Dark` (`blue`)
+- `Iris Lavender` / `Iris Lavender Dark` (`purple`)
+- `Iris Rose` / `Iris Rose Dark` (`magenta`)
 
 ## Repo Layout
 
@@ -31,6 +32,12 @@ npm install
 npx @vscode/vsce package
 ```
 
+Or use the helper:
+
+```sh
+./scripts/install-vscode.sh
+```
+
 That produces a `.vsix` you can install with:
 
 ```sh
@@ -45,13 +52,31 @@ Copy any file from `ghostty/` into your Ghostty themes directory and point your 
 
 ```sh
 mkdir -p ~/.config/ghostty/themes
-cp ghostty/iris-persimmon.conf ~/.config/ghostty/themes/
+cp ghostty/* ~/.config/ghostty/themes/
+```
+
+Or use the helper:
+
+```sh
+./scripts/install-ghostty.sh
 ```
 
 Then in `~/.config/ghostty/config`:
 
 ```txt
 theme = iris-persimmon
+```
+
+Or for the dark variant:
+
+```txt
+theme = iris-persimmon-dark
+```
+
+Or to switch automatically with system light/dark mode:
+
+```txt
+theme = light:iris-persimmon,dark:iris-persimmon-dark
 ```
 
 ## Regenerating

@@ -1,7 +1,7 @@
 {
   "name": "iris-theme",
   "displayName": "Iris Theme",
-  "description": "Light VS Code themes and matching Ghostty themes derived from the Iris Beamer palette.",
+  "description": "Light and dark VS Code themes with matching Ghostty themes derived from the Iris Beamer palette.",
   "version": "0.1.0",
   "publisher": "jacksonpetty",
   "license": "MIT",
@@ -14,6 +14,7 @@
   "keywords": [
     "theme",
     "light",
+    "dark",
     "iris",
     "ghostty"
   ],
@@ -25,9 +26,19 @@
         "path": "./themes/iris-red-color-theme.json"
       },
       {
+        "label": "Iris Cardinal Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-red-dark-color-theme.json"
+      },
+      {
         "label": "Iris Persimmon",
         "uiTheme": "vs",
         "path": "./themes/iris-orange-color-theme.json"
+      },
+      {
+        "label": "Iris Persimmon Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-orange-dark-color-theme.json"
       },
       {
         "label": "Iris Saffron",
@@ -35,9 +46,19 @@
         "path": "./themes/iris-yellow-color-theme.json"
       },
       {
+        "label": "Iris Saffron Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-yellow-dark-color-theme.json"
+      },
+      {
         "label": "Iris Fern",
         "uiTheme": "vs",
         "path": "./themes/iris-green-color-theme.json"
+      },
+      {
+        "label": "Iris Fern Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-green-dark-color-theme.json"
       },
       {
         "label": "Iris Turquoise",
@@ -45,9 +66,19 @@
         "path": "./themes/iris-cyan-color-theme.json"
       },
       {
+        "label": "Iris Turquoise Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-cyan-dark-color-theme.json"
+      },
+      {
         "label": "Iris Ocean",
         "uiTheme": "vs",
         "path": "./themes/iris-blue-color-theme.json"
+      },
+      {
+        "label": "Iris Ocean Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-blue-dark-color-theme.json"
       },
       {
         "label": "Iris Lavender",
@@ -55,9 +86,19 @@
         "path": "./themes/iris-purple-color-theme.json"
       },
       {
+        "label": "Iris Lavender Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-purple-dark-color-theme.json"
+      },
+      {
         "label": "Iris Rose",
         "uiTheme": "vs",
         "path": "./themes/iris-magenta-color-theme.json"
+      },
+      {
+        "label": "Iris Rose Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/iris-magenta-dark-color-theme.json"
       }
     ]
   },

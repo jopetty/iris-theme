@@ -45,7 +45,7 @@ Copy any file from `ghostty/` into your Ghostty themes directory and point your 
 
 ```sh
 mkdir -p ~/.config/ghostty/themes
-cp ghostty/iris-persimmon ~/.config/ghostty/themes/
+cp ghostty/iris-persimmon.conf ~/.config/ghostty/themes/
 ```
 
 Then in `~/.config/ghostty/config`:
@@ -53,8 +53,6 @@ Then in `~/.config/ghostty/config`:
 ```txt
 theme = iris-persimmon
 ```
-
-Ghostty looks up custom themes by filename in `~/.config/ghostty/themes`, so the generated files intentionally use names like `iris-ocean` and `iris-persimmon` with no file extension.
 
 ## Regenerating
 

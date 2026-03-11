@@ -423,9 +423,6 @@ cursor-text = ${accent.canvas}
 selection-background = ${accent[100]}
 selection-foreground = ${palette.black}
 split-divider-color = ${palette.base150}
-window-border = ${palette.base150}
-active-border-color = ${accent[300]}
-inactive-border-color = ${palette.base150}
 `.trimStart();
 }
 

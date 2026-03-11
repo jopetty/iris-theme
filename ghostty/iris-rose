@@ -21,7 +21,4 @@ cursor-text = #F9F6F7
 selection-background = #EEDDE2
 selection-foreground = #100F0F
 split-divider-color = #DAD8CE
-window-border = #DAD8CE
-active-border-color = #CF96A6
-inactive-border-color = #DAD8CE
 

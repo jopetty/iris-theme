@@ -36,6 +36,7 @@ const palette = {
 
 const accents = {
   red: {
+    slug: "cardinal",
     label: "Cardinal",
     base: "#C84049",
     50: "#F7EEEE",
@@ -51,6 +52,7 @@ const accents = {
     canvas: "#F9F6F7",
   },
   orange: {
+    slug: "persimmon",
     label: "Persimmon",
     base: "#D65F3D",
     50: "#F7EFED",
@@ -66,6 +68,7 @@ const accents = {
     canvas: "#FBF8F4",
   },
   yellow: {
+    slug: "saffron",
     label: "Saffron",
     base: "#E5974D",
     50: "#F9F2EC",
@@ -81,6 +84,7 @@ const accents = {
     canvas: "#F9F7F6",
   },
   green: {
+    slug: "fern",
     label: "Fern",
     base: "#589358",
     50: "#F0F4F0",
@@ -96,6 +100,7 @@ const accents = {
     canvas: "#F6F9F6",
   },
   cyan: {
+    slug: "turquoise",
     label: "Turquoise",
     base: "#4ECDC4",
     50: "#EEF7F6",
@@ -111,6 +116,7 @@ const accents = {
     canvas: "#F6F9F8",
   },
   blue: {
+    slug: "ocean",
     label: "Ocean",
     base: "#2684BA",
     50: "#EDF4F7",
@@ -126,6 +132,7 @@ const accents = {
     canvas: "#F6F8F9",
   },
   purple: {
+    slug: "lavender",
     label: "Lavender",
     base: "#9966A2",
     50: "#F4F0F4",
@@ -141,6 +148,7 @@ const accents = {
     canvas: "#F8F6F9",
   },
   magenta: {
+    slug: "rose",
     label: "Rose",
     base: "#C75B7A",
     50: "#F6EEF1",
@@ -521,7 +529,7 @@ function main() {
       buildWorkbenchTheme(accentName, accent),
     );
     fs.writeFileSync(
-      path.join(ghosttyDir, `iris-${accentName}.conf`),
+      path.join(ghosttyDir, `iris-${accent.slug}`),
       `${buildGhosttyTheme(accentName, accent)}\n`,
     );
   }

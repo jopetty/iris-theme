@@ -86,3 +86,12 @@ If you tweak the palette or mappings:
 ```sh
 node tools/generate-themes.js
 ```
+
+## TODO
+
+- Tune token contrast and accent balance in the dark themes, especially for comments, keywords, function names, and semantic token coverage.
+- Refine VS Code surface hierarchy for notebooks and workbench chrome, including inactive tabs, sticky headers, cell toolbars, panels, and peek views.
+- Improve Ghostty palette tuning for both light and dark variants, especially ANSI balance, cursor visibility, and selection contrast.
+- Add screenshots and preview assets for all theme variants.
+- Add a more polished release workflow for regenerating themes, packaging the VS Code extension, and installing Ghostty themes.
+- Formalize the palette model further so each variant has explicit surface, hover, active, border, and muted-text roles instead of relying on a smaller set of derived values.

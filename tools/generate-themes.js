@@ -6,6 +6,7 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const themesDir = path.join(root, "themes");
 const ghosttyDir = path.join(root, "ghostty");
+const zedDir = path.join(root, "zed");
 
 const palette = {
   paper: "#FFFCF0",
@@ -179,6 +180,10 @@ function ensureDir(dir) {
 
 function writeJson(filePath, value) {
   fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function withAlpha(hex, alpha = "ff") {
+  return `${hex}${alpha}`;
 }
 
 function buildWorkbenchTheme(accentName, accent) {
@@ -687,11 +692,437 @@ split-divider-color = ${palette.base150}
 `.trimStart();
 }
 
+function buildZedThemeStyle(accentName, accent, mode = "light") {
+  if (mode === "dark") {
+    const background = accent.darkCanvas;
+    const surface = palette.base950;
+    const hover = palette.base900;
+    const active = accent[900];
+    const foreground = palette.base100;
+    const muted = palette.base400;
+
+    return {
+      accents: [withAlpha(accent[400]), withAlpha(accents.blue[400]), withAlpha(accents.green[400])],
+      background: withAlpha(background),
+      "background.appearance": "opaque",
+      border: withAlpha(palette.base850),
+      "border.disabled": withAlpha(palette.base850),
+      "border.focused": withAlpha(accent[400]),
+      "border.selected": withAlpha(accent[500]),
+      "border.transparent": "#00000000",
+      "border.variant": withAlpha(palette.base800),
+      conflict: withAlpha(accents.yellow[400]),
+      "conflict.background": withAlpha(accents.yellow[900], "33"),
+      "conflict.border": withAlpha(accents.yellow[800]),
+      created: withAlpha(accents.green[400]),
+      "created.background": withAlpha(accents.green[900], "33"),
+      "created.border": withAlpha(accents.green[800]),
+      deleted: withAlpha(accents.red[400]),
+      "deleted.background": withAlpha(accents.red[900], "33"),
+      "deleted.border": withAlpha(accents.red[800]),
+      "drop_target.background": withAlpha(accent[500], "55"),
+      "editor.active_line.background": withAlpha(surface, "cc"),
+      "editor.active_line_number": withAlpha(accent[300]),
+      "editor.active_wrap_guide": withAlpha(accent[800]),
+      "editor.background": withAlpha(background),
+      "editor.document_highlight.bracket_background": withAlpha(palette.base900),
+      "editor.document_highlight.read_background": withAlpha(palette.base900),
+      "editor.document_highlight.write_background": withAlpha(accent[800], "66"),
+      "editor.foreground": withAlpha(foreground),
+      "editor.gutter.background": withAlpha(background),
+      "editor.highlighted_line.background": withAlpha(surface),
+      "editor.indent_guide": withAlpha(palette.base850),
+      "editor.indent_guide_active": withAlpha(accent[800]),
+      "editor.invisible": withAlpha(palette.base700),
+      "editor.line_number": withAlpha(palette.base600),
+      "editor.subheader.background": withAlpha(surface),
+      "editor.wrap_guide": withAlpha(palette.base850, "55"),
+      "element.active": withAlpha(active),
+      "element.background": withAlpha(background),
+      "element.disabled": withAlpha(background),
+      "element.hover": withAlpha(hover),
+      "element.selected": withAlpha(active),
+      "elevated_surface.background": withAlpha(surface),
+      error: withAlpha(accents.red[400]),
+      "error.background": withAlpha(accents.red[900], "33"),
+      "error.border": withAlpha(accents.red[800]),
+      "ghost_element.active": withAlpha(active),
+      "ghost_element.background": "#00000000",
+      "ghost_element.disabled": "#00000000",
+      "ghost_element.hover": withAlpha(surface),
+      "ghost_element.selected": withAlpha(active),
+      hidden: withAlpha(muted),
+      "hidden.background": withAlpha(palette.base900, "33"),
+      "hidden.border": withAlpha(palette.base850),
+      hint: withAlpha(accents.cyan[400]),
+      "hint.background": withAlpha(accents.cyan[900], "33"),
+      "hint.border": withAlpha(accents.cyan[800]),
+      icon: withAlpha(palette.base300),
+      "icon.accent": withAlpha(accent[300]),
+      "icon.disabled": withAlpha(muted),
+      "icon.muted": withAlpha(muted),
+      "icon.placeholder": withAlpha(muted),
+      ignored: withAlpha(muted),
+      "ignored.background": withAlpha(palette.base900, "33"),
+      "ignored.border": withAlpha(palette.base850),
+      info: withAlpha(accents.blue[400]),
+      "info.background": withAlpha(accents.blue[900], "33"),
+      "info.border": withAlpha(accents.blue[800]),
+      "link_text.hover": withAlpha(accent[200]),
+      modified: withAlpha(accents.blue[400]),
+      "modified.background": withAlpha(accents.blue[900], "33"),
+      "modified.border": withAlpha(accents.blue[800]),
+      "pane.focused_border": withAlpha(accent[500]),
+      "pane_group.border": withAlpha(palette.base850),
+      "panel.background": withAlpha(background),
+      "panel.focused_border": withAlpha(accent[500]),
+      "panel.indent_guide": withAlpha(palette.base850),
+      "panel.indent_guide_active": withAlpha(accent[800]),
+      "panel.indent_guide_hover": withAlpha(accent[700]),
+      players: [
+        { cursor: withAlpha(accent[300]), background: withAlpha(accent[300]), selection: withAlpha(accent[400], "3d") },
+        { cursor: withAlpha(accents.blue[400]), background: withAlpha(accents.blue[400]), selection: withAlpha(accents.blue[400], "3d") },
+        { cursor: withAlpha(accents.green[400]), background: withAlpha(accents.green[400]), selection: withAlpha(accents.green[400], "3d") },
+        { cursor: withAlpha(accents.magenta[400]), background: withAlpha(accents.magenta[400]), selection: withAlpha(accents.magenta[400], "3d") },
+      ],
+      predictive: withAlpha(palette.base500),
+      "predictive.background": withAlpha(palette.base900, "33"),
+      "predictive.border": withAlpha(palette.base800),
+      renamed: withAlpha(accents.magenta[300]),
+      "renamed.background": withAlpha(accents.magenta[900], "33"),
+      "renamed.border": withAlpha(accents.magenta[800]),
+      "scrollbar.thumb.background": withAlpha(palette.base700, "66"),
+      "scrollbar.thumb.border": withAlpha(palette.base850),
+      "scrollbar.thumb.hover_background": withAlpha(palette.base600),
+      "scrollbar.track.background": "#00000000",
+      "scrollbar.track.border": withAlpha(background),
+      "search.match_background": withAlpha(accent[800], "99"),
+      "status_bar.background": withAlpha(palette.black),
+      success: withAlpha(accents.green[400]),
+      "success.background": withAlpha(accents.green[900], "33"),
+      "success.border": withAlpha(accents.green[800]),
+      "surface.background": withAlpha(background),
+      "tab.active_background": withAlpha(surface),
+      "tab.inactive_background": withAlpha(background),
+      "tab_bar.background": withAlpha(background),
+      "terminal.ansi.background": withAlpha(background),
+      "terminal.ansi.black": withAlpha(palette.black),
+      "terminal.ansi.blue": withAlpha(accents.blue[500]),
+      "terminal.ansi.bright_black": withAlpha(palette.base600),
+      "terminal.ansi.bright_blue": withAlpha(accents.blue[400]),
+      "terminal.ansi.bright_cyan": withAlpha(accents.cyan[400]),
+      "terminal.ansi.bright_green": withAlpha(accents.green[400]),
+      "terminal.ansi.bright_magenta": withAlpha(accents.magenta[400]),
+      "terminal.ansi.bright_red": withAlpha(accents.red[400]),
+      "terminal.ansi.bright_white": withAlpha(palette.base100),
+      "terminal.ansi.bright_yellow": withAlpha(accents.yellow[400]),
+      "terminal.ansi.cyan": withAlpha(accents.cyan[500]),
+      "terminal.ansi.dim_black": withAlpha(palette.base850),
+      "terminal.ansi.dim_blue": withAlpha(accents.blue[700]),
+      "terminal.ansi.dim_cyan": withAlpha(accents.cyan[700]),
+      "terminal.ansi.dim_green": withAlpha(accents.green[700]),
+      "terminal.ansi.dim_magenta": withAlpha(accents.purple[700]),
+      "terminal.ansi.dim_red": withAlpha(accents.red[700]),
+      "terminal.ansi.dim_white": withAlpha(palette.base500),
+      "terminal.ansi.dim_yellow": withAlpha(accents.yellow[700]),
+      "terminal.ansi.green": withAlpha(accents.green[500]),
+      "terminal.ansi.magenta": withAlpha(accents.purple[500]),
+      "terminal.ansi.red": withAlpha(accents.red[500]),
+      "terminal.ansi.white": withAlpha(palette.base300),
+      "terminal.ansi.yellow": withAlpha(accents.yellow[500]),
+      "terminal.background": withAlpha(background),
+      "terminal.bright_foreground": withAlpha(foreground),
+      "terminal.dim_foreground": withAlpha(palette.base500),
+      "terminal.foreground": withAlpha(foreground),
+      text: withAlpha(foreground),
+      "text.accent": withAlpha(accent[300]),
+      "text.disabled": withAlpha(muted),
+      "text.muted": withAlpha(muted),
+      "text.placeholder": withAlpha(palette.base500),
+      "title_bar.background": withAlpha(background),
+      "title_bar.inactive_background": withAlpha(surface),
+      "toolbar.background": withAlpha(surface),
+      unreachable: withAlpha(palette.base400),
+      "unreachable.background": withAlpha(palette.base900, "33"),
+      "unreachable.border": withAlpha(palette.base850),
+      warning: withAlpha(accents.yellow[400]),
+      "warning.background": withAlpha(accents.yellow[900], "33"),
+      "warning.border": withAlpha(accents.yellow[800]),
+      syntax: {
+        attribute: { color: withAlpha(accents.blue[300]) },
+        boolean: { color: withAlpha(accents.yellow[400]) },
+        comment: { color: withAlpha(palette.base500), font_style: "italic" },
+        "comment.doc": { color: withAlpha(palette.base400), font_style: "italic" },
+        constant: { color: withAlpha(accents.yellow[400]) },
+        constructor: { color: withAlpha(accents.blue[300]) },
+        embedded: { color: withAlpha(foreground) },
+        emphasis: { color: withAlpha(accents.blue[300]) },
+        "emphasis.strong": { color: withAlpha(accents.red[300]), font_weight: 700 },
+        enum: { color: withAlpha(accents.magenta[300]) },
+        function: { color: withAlpha(accents.blue[300]) },
+        hint: { color: withAlpha(accents.cyan[400]) },
+        keyword: { color: withAlpha(accent[300]) },
+        label: { color: withAlpha(accents.blue[300]) },
+        link_text: { color: withAlpha(accents.blue[300]), font_style: "normal" },
+        link_uri: { color: withAlpha(accents.cyan[300]) },
+        namespace: { color: withAlpha(accents.purple[300]) },
+        number: { color: withAlpha(accents.yellow[400]) },
+        operator: { color: withAlpha(palette.base300) },
+        predictive: { color: withAlpha(palette.base500), font_style: "italic" },
+        preproc: { color: withAlpha(accent[300]) },
+        primary: { color: withAlpha(foreground) },
+        property: { color: withAlpha(foreground) },
+        punctuation: { color: withAlpha(palette.base300) },
+        "punctuation.bracket": { color: withAlpha(palette.base300) },
+        "punctuation.delimiter": { color: withAlpha(palette.base300) },
+        "punctuation.list_marker": { color: withAlpha(accents.red[300]) },
+        "punctuation.markup": { color: withAlpha(accents.red[300]) },
+        "punctuation.special": { color: withAlpha(accents.orange[300]) },
+        selector: { color: withAlpha(accents.yellow[400]) },
+        "selector.pseudo": { color: withAlpha(accents.blue[300]) },
+        string: { color: withAlpha(accents.green[400]) },
+        "string.escape": { color: withAlpha(palette.base400) },
+        "string.regex": { color: withAlpha(accents.red[300]) },
+        "string.special": { color: withAlpha(accents.yellow[400]) },
+        "string.special.symbol": { color: withAlpha(accents.yellow[400]) },
+        tag: { color: withAlpha(accents.blue[300]) },
+        "text.literal": { color: withAlpha(accents.green[400]) },
+        title: { color: withAlpha(accents.red[300]) },
+        type: { color: withAlpha(accents.purple[300]) },
+        variable: { color: withAlpha(foreground) },
+        "variable.special": { color: withAlpha(accents.magenta[300]) },
+        variant: { color: withAlpha(accents.blue[300]) },
+      },
+    };
+  }
+
+  const background = accent.canvas;
+  const surface = accent[50];
+  const hover = accent[50];
+  const active = accent[100];
+  const foreground = palette.black;
+  const muted = palette.base700;
+
+  return {
+    accents: [withAlpha(accent[500]), withAlpha(accents.blue[500]), withAlpha(accents.green[500])],
+    background: withAlpha(background),
+    "background.appearance": "opaque",
+    border: withAlpha(palette.base200),
+    "border.disabled": withAlpha(palette.base150),
+    "border.focused": withAlpha(accent[300]),
+    "border.selected": withAlpha(accent[400]),
+    "border.transparent": "#00000000",
+    "border.variant": withAlpha(palette.base150),
+    conflict: withAlpha(accents.yellow[600]),
+    "conflict.background": withAlpha(accents.yellow[100], "99"),
+    "conflict.border": withAlpha(accents.yellow[300]),
+    created: withAlpha(accents.green[600]),
+    "created.background": withAlpha(accents.green[100], "99"),
+    "created.border": withAlpha(accents.green[300]),
+    deleted: withAlpha(accents.red[600]),
+    "deleted.background": withAlpha(accents.red[100], "99"),
+    "deleted.border": withAlpha(accents.red[300]),
+    "drop_target.background": withAlpha(accent[200], "80"),
+    "editor.active_line.background": withAlpha(accent[50]),
+    "editor.active_line_number": withAlpha(accent[600]),
+    "editor.active_wrap_guide": withAlpha(accent[200]),
+    "editor.background": withAlpha(background),
+    "editor.document_highlight.bracket_background": withAlpha(accent[50]),
+    "editor.document_highlight.read_background": withAlpha(accent[50]),
+    "editor.document_highlight.write_background": withAlpha(accent[100], "aa"),
+    "editor.foreground": withAlpha(foreground),
+    "editor.gutter.background": withAlpha(background),
+    "editor.highlighted_line.background": withAlpha(accent[50]),
+    "editor.indent_guide": withAlpha(palette.base100),
+    "editor.indent_guide_active": withAlpha(accent[200]),
+    "editor.invisible": withAlpha(palette.base300),
+    "editor.line_number": withAlpha(palette.base400),
+    "editor.subheader.background": withAlpha(surface),
+    "editor.wrap_guide": withAlpha(palette.base150),
+    "element.active": withAlpha(active),
+    "element.background": withAlpha(surface),
+    "element.disabled": withAlpha(surface),
+    "element.hover": withAlpha(hover),
+    "element.selected": withAlpha(active),
+    "elevated_surface.background": withAlpha(surface),
+    error: withAlpha(accents.red[600]),
+    "error.background": withAlpha(accents.red[50], "cc"),
+    "error.border": withAlpha(accents.red[200]),
+    "ghost_element.active": withAlpha(active),
+    "ghost_element.background": "#00000000",
+    "ghost_element.disabled": "#00000000",
+    "ghost_element.hover": withAlpha(hover),
+    "ghost_element.selected": withAlpha(active),
+    hidden: withAlpha(palette.base500),
+    "hidden.background": withAlpha(palette.base50, "99"),
+    "hidden.border": withAlpha(palette.base150),
+    hint: withAlpha(accents.cyan[700]),
+    "hint.background": withAlpha(accents.cyan[50], "cc"),
+    "hint.border": withAlpha(accents.cyan[200]),
+    icon: withAlpha(palette.base800),
+    "icon.accent": withAlpha(accent[700]),
+    "icon.disabled": withAlpha(palette.base500),
+    "icon.muted": withAlpha(palette.base700),
+    "icon.placeholder": withAlpha(palette.base600),
+    ignored: withAlpha(palette.base500),
+    "ignored.background": withAlpha(palette.base50, "99"),
+    "ignored.border": withAlpha(palette.base150),
+    info: withAlpha(accents.blue[600]),
+    "info.background": withAlpha(accents.blue[50], "cc"),
+    "info.border": withAlpha(accents.blue[200]),
+    "link_text.hover": withAlpha(accent[800]),
+    modified: withAlpha(accents.blue[600]),
+    "modified.background": withAlpha(accents.blue[50], "cc"),
+    "modified.border": withAlpha(accents.blue[200]),
+    "pane.focused_border": withAlpha(accent[400]),
+    "pane_group.border": withAlpha(palette.base150),
+    "panel.background": withAlpha(surface),
+    "panel.focused_border": withAlpha(accent[400]),
+    "panel.indent_guide": withAlpha(palette.base150),
+    "panel.indent_guide_active": withAlpha(accent[200]),
+    "panel.indent_guide_hover": withAlpha(accent[300]),
+    players: [
+      { cursor: withAlpha(accent[700]), background: withAlpha(accent[700]), selection: withAlpha(accent[400], "3d") },
+      { cursor: withAlpha(accents.blue[600]), background: withAlpha(accents.blue[600]), selection: withAlpha(accents.blue[400], "3d") },
+      { cursor: withAlpha(accents.green[600]), background: withAlpha(accents.green[600]), selection: withAlpha(accents.green[400], "3d") },
+      { cursor: withAlpha(accents.magenta[600]), background: withAlpha(accents.magenta[600]), selection: withAlpha(accents.magenta[400], "3d") },
+    ],
+    predictive: withAlpha(palette.base500),
+    "predictive.background": withAlpha(palette.base50, "99"),
+    "predictive.border": withAlpha(palette.base150),
+    renamed: withAlpha(accents.magenta[700]),
+    "renamed.background": withAlpha(accents.magenta[50], "cc"),
+    "renamed.border": withAlpha(accents.magenta[200]),
+    "scrollbar.thumb.background": withAlpha(palette.base300, "88"),
+    "scrollbar.thumb.border": withAlpha(palette.base150),
+    "scrollbar.thumb.hover_background": withAlpha(palette.base400),
+    "scrollbar.track.background": "#00000000",
+    "scrollbar.track.border": withAlpha(background),
+    "search.match_background": withAlpha(accent[200], "bb"),
+    "status_bar.background": withAlpha(surface),
+    success: withAlpha(accents.green[600]),
+    "success.background": withAlpha(accents.green[50], "cc"),
+    "success.border": withAlpha(accents.green[200]),
+    "surface.background": withAlpha(surface),
+    "tab.active_background": withAlpha(background),
+    "tab.inactive_background": withAlpha(surface),
+    "tab_bar.background": withAlpha(surface),
+    "terminal.ansi.background": withAlpha(background),
+    "terminal.ansi.black": withAlpha(palette.base950),
+    "terminal.ansi.blue": withAlpha(accents.blue[600]),
+    "terminal.ansi.bright_black": withAlpha(palette.base500),
+    "terminal.ansi.bright_blue": withAlpha(accents.blue[500]),
+    "terminal.ansi.bright_cyan": withAlpha(accents.cyan[500]),
+    "terminal.ansi.bright_green": withAlpha(accents.green[500]),
+    "terminal.ansi.bright_magenta": withAlpha(accents.magenta[500]),
+    "terminal.ansi.bright_red": withAlpha(accents.red[500]),
+    "terminal.ansi.bright_white": withAlpha(palette.black),
+    "terminal.ansi.bright_yellow": withAlpha(accents.yellow[500]),
+    "terminal.ansi.cyan": withAlpha(accents.cyan[600]),
+    "terminal.ansi.dim_black": withAlpha(palette.base600),
+    "terminal.ansi.dim_blue": withAlpha(accents.blue[700]),
+    "terminal.ansi.dim_cyan": withAlpha(accents.cyan[700]),
+    "terminal.ansi.dim_green": withAlpha(accents.green[700]),
+    "terminal.ansi.dim_magenta": withAlpha(accents.purple[700]),
+    "terminal.ansi.dim_red": withAlpha(accents.red[700]),
+    "terminal.ansi.dim_white": withAlpha(palette.base400),
+    "terminal.ansi.dim_yellow": withAlpha(accents.yellow[700]),
+    "terminal.ansi.green": withAlpha(accents.green[600]),
+    "terminal.ansi.magenta": withAlpha(accents.purple[600]),
+    "terminal.ansi.red": withAlpha(accents.red[600]),
+    "terminal.ansi.white": withAlpha(palette.base200),
+    "terminal.ansi.yellow": withAlpha(accents.yellow[600]),
+    "terminal.background": withAlpha(background),
+    "terminal.bright_foreground": withAlpha(foreground),
+    "terminal.dim_foreground": withAlpha(palette.base600),
+    "terminal.foreground": withAlpha(foreground),
+    text: withAlpha(foreground),
+    "text.accent": withAlpha(accent[700]),
+    "text.disabled": withAlpha(palette.base600),
+    "text.muted": withAlpha(muted),
+    "text.placeholder": withAlpha(palette.base600),
+    "title_bar.background": withAlpha(surface),
+    "title_bar.inactive_background": withAlpha(surface),
+    "toolbar.background": withAlpha(surface),
+    unreachable: withAlpha(palette.base600),
+    "unreachable.background": withAlpha(palette.base50, "99"),
+    "unreachable.border": withAlpha(palette.base150),
+    warning: withAlpha(accents.yellow[600]),
+    "warning.background": withAlpha(accents.yellow[50], "cc"),
+    "warning.border": withAlpha(accents.yellow[200]),
+    syntax: {
+      attribute: { color: withAlpha(accents.blue[700]) },
+      boolean: { color: withAlpha(accents.yellow[700]) },
+      comment: { color: withAlpha(palette.base500), font_style: "italic" },
+      "comment.doc": { color: withAlpha(palette.base600), font_style: "italic" },
+      constant: { color: withAlpha(accents.yellow[700]) },
+      constructor: { color: withAlpha(accents.blue[700]) },
+      embedded: { color: withAlpha(foreground) },
+      emphasis: { color: withAlpha(accents.blue[700]) },
+      "emphasis.strong": { color: withAlpha(accents.red[700]), font_weight: 700 },
+      enum: { color: withAlpha(accents.magenta[700]) },
+      function: { color: withAlpha(accents.blue[700]) },
+      hint: { color: withAlpha(accents.cyan[700]) },
+      keyword: { color: withAlpha(accent[700]) },
+      label: { color: withAlpha(accents.blue[700]) },
+      link_text: { color: withAlpha(accents.blue[700]), font_style: "normal" },
+      link_uri: { color: withAlpha(accents.cyan[700]) },
+      namespace: { color: withAlpha(accents.purple[700]) },
+      number: { color: withAlpha(accents.yellow[700]) },
+      operator: { color: withAlpha(palette.base800) },
+      predictive: { color: withAlpha(palette.base500), font_style: "italic" },
+      preproc: { color: withAlpha(accent[700]) },
+      primary: { color: withAlpha(foreground) },
+      property: { color: withAlpha(foreground) },
+      punctuation: { color: withAlpha(palette.base800) },
+      "punctuation.bracket": { color: withAlpha(palette.base800) },
+      "punctuation.delimiter": { color: withAlpha(palette.base800) },
+      "punctuation.list_marker": { color: withAlpha(accents.red[700]) },
+      "punctuation.markup": { color: withAlpha(accents.red[700]) },
+      "punctuation.special": { color: withAlpha(accents.orange[700]) },
+      selector: { color: withAlpha(accents.yellow[700]) },
+      "selector.pseudo": { color: withAlpha(accents.blue[700]) },
+      string: { color: withAlpha(accents.green[700]) },
+      "string.escape": { color: withAlpha(palette.base600) },
+      "string.regex": { color: withAlpha(accents.red[700]) },
+      "string.special": { color: withAlpha(accents.yellow[700]) },
+      "string.special.symbol": { color: withAlpha(accents.yellow[700]) },
+      tag: { color: withAlpha(accents.blue[700]) },
+      "text.literal": { color: withAlpha(accents.green[700]) },
+      title: { color: withAlpha(accents.red[700]) },
+      type: { color: withAlpha(accents.purple[700]) },
+      variable: { color: withAlpha(foreground) },
+      "variable.special": { color: withAlpha(accents.magenta[700]) },
+      variant: { color: withAlpha(accents.blue[700]) },
+    },
+  };
+}
+
+function buildZedThemeFamily() {
+  return {
+    $schema: "https://zed.dev/schema/themes/v0.2.0.json",
+    name: "Iris Theme",
+    author: "jacksonpetty",
+    themes: Object.entries(accents).flatMap(([accentName, accent]) => [
+      {
+        name: `Iris ${accent.label}`,
+        appearance: "light",
+        style: buildZedThemeStyle(accentName, accent, "light"),
+      },
+      {
+        name: `Iris ${accent.label} Dark`,
+        appearance: "dark",
+        style: buildZedThemeStyle(accentName, accent, "dark"),
+      },
+    ]),
+  };
+}
+
 function buildManifest() {
   return {
     name: "iris-theme",
     displayName: "Iris Theme",
-    description: "Light and dark VS Code themes with matching Ghostty themes derived from the Iris Beamer palette.",
+    description: "Light and dark VS Code themes with matching Ghostty and Zed themes derived from the Iris Beamer palette.",
     version: "0.1.0",
     publisher: "jacksonpetty",
     license: "MIT",
@@ -699,7 +1130,7 @@ function buildManifest() {
       vscode: "^1.88.0",
     },
     categories: ["Themes"],
-    keywords: ["theme", "light", "dark", "iris", "ghostty"],
+    keywords: ["theme", "light", "dark", "iris", "ghostty", "zed"],
     contributes: {
       themes: Object.entries(accents).flatMap(([accentName, accent]) => [
         {
@@ -735,6 +1166,7 @@ Derived from the palette in \`~/Development/iris-beamer\`, this repo packages Ir
 - an installable VS Code theme extension with eight light variants
 - eight matching dark variants
 - matching Ghostty theme files for both light and dark mode
+- a Zed theme family covering all light and dark variants
 
 ## Variants
 
@@ -744,6 +1176,7 @@ ${variants}
 
 - \`themes/\`: VS Code color themes
 - \`ghostty/\`: Ghostty theme files
+- \`zed/\`: Zed theme family JSON
 - \`tools/generate-themes.js\`: shared generator for both outputs
 
 ## VS Code
@@ -753,6 +1186,12 @@ From this repo:
 \`\`\`sh
 npm install
 npx @vscode/vsce package
+\`\`\`
+
+Or use the helper:
+
+\`\`\`sh
+./scripts/install-vscode.sh
 \`\`\`
 
 That produces a \`.vsix\` you can install with:
@@ -772,6 +1211,12 @@ mkdir -p ~/.config/ghostty/themes
 cp ghostty/* ~/.config/ghostty/themes/
 \`\`\`
 
+Or use the helper:
+
+\`\`\`sh
+./scripts/install-ghostty.sh
+\`\`\`
+
 Then in \`~/.config/ghostty/config\`:
 
 \`\`\`txt
@@ -784,6 +1229,23 @@ Or for the dark variant:
 theme = iris-persimmon-dark
 \`\`\`
 
+Or to switch automatically with system light/dark mode:
+
+\`\`\`txt
+theme = light:iris-persimmon,dark:iris-persimmon-dark
+\`\`\`
+
+## Zed
+
+Copy \`zed/iris.json\` into your Zed themes directory. For example:
+
+\`\`\`sh
+mkdir -p ~/.config/zed/themes
+cp zed/iris.json ~/.config/zed/themes/
+\`\`\`
+
+Then select any of the Iris variants from Zed's theme picker, such as \`Iris Persimmon\` or \`Iris Persimmon Dark\`.
+
 ## Regenerating
 
 If you tweak the palette or mappings:
@@ -791,12 +1253,22 @@ If you tweak the palette or mappings:
 \`\`\`sh
 node tools/generate-themes.js
 \`\`\`
+
+## TODO
+
+- Tune token contrast and accent balance in the dark themes, especially for comments, keywords, function names, and semantic token coverage.
+- Refine VS Code surface hierarchy for notebooks and workbench chrome, including inactive tabs, sticky headers, cell toolbars, panels, and peek views.
+- Improve Ghostty palette tuning for both light and dark variants, especially ANSI balance, cursor visibility, and selection contrast.
+- Add screenshots and preview assets for all theme variants.
+- Add a more polished release workflow for regenerating themes, packaging the VS Code extension, installing Ghostty themes, and syncing the Zed theme family.
+- Formalize the palette model further so each variant has explicit surface, hover, active, border, and muted-text roles instead of relying on a smaller set of derived values.
 `;
 }
 
 function main() {
   ensureDir(themesDir);
   ensureDir(ghosttyDir);
+  ensureDir(zedDir);
 
   for (const [accentName, accent] of Object.entries(accents)) {
     writeJson(
@@ -817,6 +1289,7 @@ function main() {
     );
   }
 
+  writeJson(path.join(zedDir, "iris.json"), buildZedThemeFamily());
   writeJson(path.join(root, "package.json"), buildManifest());
   fs.writeFileSync(path.join(root, "README.md"), buildReadme());
 }

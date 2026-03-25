@@ -1,7 +1,7 @@
 {
   "name": "iris-theme",
   "displayName": "Iris Theme",
-  "description": "Light and dark VS Code themes with matching Ghostty themes derived from the Iris Beamer palette.",
+  "description": "Light and dark VS Code themes with matching Ghostty and Zed themes derived from the Iris Beamer palette.",
   "version": "0.1.0",
   "publisher": "jacksonpetty",
   "license": "MIT",
@@ -16,7 +16,8 @@
     "light",
     "dark",
     "iris",
-    "ghostty"
+    "ghostty",
+    "zed"
   ],
   "contributes": {
     "themes": [

@@ -5,6 +5,7 @@ Derived from the palette in `~/Development/iris-beamer`, this repo packages Iris
 - an installable VS Code theme extension with eight light variants
 - eight matching dark variants
 - matching Ghostty theme files for both light and dark mode
+- a Zed theme family covering all light and dark variants
 
 ## Variants
 
@@ -21,6 +22,7 @@ Derived from the palette in `~/Development/iris-beamer`, this repo packages Iris
 
 - `themes/`: VS Code color themes
 - `ghostty/`: Ghostty theme files
+- `zed/`: Zed theme family JSON
 - `tools/generate-themes.js`: shared generator for both outputs
 
 ## VS Code
@@ -79,6 +81,17 @@ Or to switch automatically with system light/dark mode:
 theme = light:iris-persimmon,dark:iris-persimmon-dark
 ```
 
+## Zed
+
+Copy `zed/iris.json` into your Zed themes directory. For example:
+
+```sh
+mkdir -p ~/.config/zed/themes
+cp zed/iris.json ~/.config/zed/themes/
+```
+
+Then select any of the Iris variants from Zed's theme picker, such as `Iris Persimmon` or `Iris Persimmon Dark`.
+
 ## Regenerating
 
 If you tweak the palette or mappings:
@@ -93,5 +106,5 @@ node tools/generate-themes.js
 - Refine VS Code surface hierarchy for notebooks and workbench chrome, including inactive tabs, sticky headers, cell toolbars, panels, and peek views.
 - Improve Ghostty palette tuning for both light and dark variants, especially ANSI balance, cursor visibility, and selection contrast.
 - Add screenshots and preview assets for all theme variants.
-- Add a more polished release workflow for regenerating themes, packaging the VS Code extension, and installing Ghostty themes.
+- Add a more polished release workflow for regenerating themes, packaging the VS Code extension, installing Ghostty themes, and syncing the Zed theme family.
 - Formalize the palette model further so each variant has explicit surface, hover, active, border, and muted-text roles instead of relying on a smaller set of derived values.

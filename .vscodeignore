@@ -1,0 +1,11 @@
+# Only themes/, package.json, README.md and LICENSE belong in the .vsix
+.gitignore
+.vscodeignore
+.vscode/**
+ghostty/**
+scripts/**
+tools/**
+zed/**
+node_modules/**
+*.vsix
+**/.DS_Store

@@ -1126,6 +1126,10 @@ function buildManifest() {
     version: "0.1.0",
     publisher: "jacksonpetty",
     license: "MIT",
+    repository: {
+      type: "git",
+      url: "https://github.com/jopetty/iris-theme.git",
+    },
     engines: {
       vscode: "^1.88.0",
     },
